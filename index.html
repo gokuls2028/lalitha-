@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday.. Lalitha💎👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Courier+Prime:wght@400;700&family=Libre+Baskerville:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP PAGE GATE: 1st.png (CLICK TO ENTER CAKE CELEBRATION)
+       ========================================================= -->
+  <section id="entryCover" class="entry-cover" aria-label="Birthday entrance">
+    <div class="hp-backdrop">
+      <img
+        src="hp-great-hall.jpg"
+        alt=""
+        class="hp-bg-image"
+        aria-hidden="true"
+      />
+      <div class="entry-overlay"></div>
+    </div>
+    <canvas id="entrySparkles" class="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="container entry-inner">
+      <span class="hp-badge">some  small gift from my side</span>
+      <h1 class="entry-title">Wish you a many more happy birthdays! LALITHA...</h1>
+      <p class="entry-subtitle">
+        There is one small gift from  my side .
+      </p>
+
+      <div class="entry-checklist" id="entryChecklist">
+        <label class="entry-check-item" for="chkVolume">
+          <input type="checkbox" id="chkVolume" />
+          <span>Make your volume high</span>
+        </label>
+        <label class="entry-check-item" for="chkTwoMin">
+          <input type="checkbox" id="chkTwoMin" />
+          <span>Take just 2 minutes for this small thing</span>
+        </label>
+      </div>
+      <p class="entry-check-error" id="entryCheckError" hidden>
+        Please tick both boxes first before clicking the image!
+      </p>
+
+      <button
+        type="button"
+        class="entry-image-btn is-locked"
+        id="entryImageBtn"
+        aria-label="Tick both boxes above, then click this image to reveal your birthday cake celebration"
+      >
+        <span class="entry-spotlight" aria-hidden="true"></span>
+        <img
+          src="1st.png"
+          alt="Harry Potter, Ron, and Hermione pointing their wands — Click Here"
+          class="entry-hero-img"
+        />
+      </button>
+
+      <p class="entry-hint">Tap the image above to begin the celebration</p>
+    </div>
+  </section>
+
+  <main id="birthdayMain" hidden>
+  <!-- =========================================================
+       SECTION 1: HARRY POTTER THEME — LANDING & CAKE CUTTING
+       ========================================================= -->
+  <section id="cake-celebration" class="section-hp">
+    <div class="hp-backdrop">
+      <img
+        src="hp-great-hall.jpg"
+        alt="Enchanted Hogwarts Great Hall with floating candles"
+        class="hp-bg-image"
+      />
+      <div class="hp-overlay"></div>
+    </div>
+
+    <!-- Floating Magical Candles & Sparkles Layer -->
+    <div class="floating-candles" aria-hidden="true" id="floatingCandles"></div>
+    <canvas id="hpSparkles" class="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="container hp-content">
+      <header class="hp-header">
+        <span class="hp-badge">Owl Post Delivery &bull; Birthday Edition</span>
+        <!-- Tip: Replace "Birthday Witch" below with your friend's name if you like! -->
+        <h1 class="hp-title">Happy Birthday, <span class="gold-shimmer">pures Soul</span></h1>
+        <p class="hp-subtitle">
+          A small gift for you from my side. Make a wish and click the cake to blow out the candles, then cut a slice to reveal your special message!
+        </p>
+      </header>
+
+      <!-- Interactive Cake Cutting Celebration -->
+      <div class="cake-stage" id="cakeStage">
+        <div class="cake-instruction" id="cakeInstruction" role="status" aria-live="polite">
+          <span class="step-tag" id="stepTag">Step 1 of 2</span>
+          <span id="instructionText">Make a wish &amp; click the cake to blow out the glowing candles</span>
+        </div>
+
+        <button
+          type="button"
+          class="cake-interactive-area"
+          id="cakeButton"
+          data-state="lit"
+          aria-label="Birthday cake with glowing candles. Click to blow out the candles."
+        >
+          <!-- Ambient Candlelight Halo (turns off when blown) -->
+          <div class="candle-aura" id="candleAura"></div>
+
+          <!-- Smoke Wisps (float up when candles are blown out) -->
+          <div class="cake-smoke-wisps" aria-hidden="true">
+            <span class="smoke-wisp wisp-left"></span>
+            <span class="smoke-wisp wisp-right"></span>
+          </div>
+
+          <!-- Wand Slash Effect (plays on cut) -->
+          <div class="wand-slash" id="wandSlash" aria-hidden="true"></div>
+
+          <!-- Confetti / Magic Sparks Container -->
+          <div class="cake-burst" id="cakeBurst" aria-hidden="true"></div>
+
+          <!-- Photo Cake Stage: 2.png (lit) -> 3.png (blown) -> 4.png + 5.png overlapping (cut) -->
+          <div class="cake-photo-stage">
+            <img
+              src="2.png"
+              alt="Harry Potter birthday cake with glowing candles"
+              class="cake-img cake-img-2"
+            />
+            <img
+              src="3.png"
+              alt="Harry Potter birthday cake with candles blown out"
+              class="cake-img cake-img-3"
+            />
+            <img
+              src="4.png"
+              alt="Harry Potter birthday cake after cutting a slice"
+              class="cake-img cake-img-4"
+            />
+            <img
+              src="5.png"
+              alt="Slice of Harry Potter birthday cake on a plate"
+              class="cake-img cake-img-5"
+            />
+          </div>
+        </button>
+
+        <!-- Message Revealed After Cutting the Cake -->
+        <p class="days-since-message" id="sliceCelebration" hidden>
+          It's been <span>130 days</span> from August 4 (the day you blocked me) till now.
+        </p>
+
+        <!-- Scroll Down Cue (shown after the cake is cut) -->
+        <a href="#video-wish" class="scroll-down-cue" id="scrollDownCue" hidden>
+          <span class="scroll-down-text">Scroll Down</span>
+          <span class="scroll-down-arrow" aria-hidden="true">&#8595;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two-sided Celebration Popper Containers (burst from left & right when cake is cut) -->
+  <div class="side-popper side-popper-left" id="sidePopperLeft" aria-hidden="true"></div>
+  <div class="side-popper side-popper-right" id="sidePopperRight" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SECTION 2: GREEN & BLACK THEME — SPECIAL VIDEO WISH SPACE
+       ========================================================= -->
+  <section id="video-wish" class="section-emerald" hidden>
+    <div class="emerald-grid-bg" aria-hidden="true"></div>
+    <div class="container emerald-content">
+      <header class="emerald-header">
+        <h2 class="emerald-title">Wish For Your Favorite Person</h2>
+      </header>
+
+      <div class="video-sideboard-layout">
+        <div class="video-vault-frame">
+          <div class="video-stage" id="videoViewport">
+            <video
+              id="wishVideoPlayer"
+              class="wish-video-player"
+              src="video1.mp4"
+              controls
+              playsinline
+              preload="auto"
+            ></video>
+            <button type="button" class="unmute-pill" id="unmuteBtn" hidden>
+              Tap to Unmute
+            </button>
+          </div>
+        </div>
+
+        <!-- Portrait Photo Sideboard Next to the Video -->
+        <aside class="video-sideboard" id="videoSideboard" aria-label="Birthday photo sideboard">
+          <div class="sideboard-viewport">
+            <div class="sideboard-slides" id="sideboardSlides">
+              <div class="sideboard-slide is-active">
+                <img src="7.png" alt="Birthday memory 1" />
+              </div>
+              <div class="sideboard-slide">
+                <img src="8.png" alt="Birthday memory 2" />
+              </div>
+              <div class="sideboard-slide">
+                <img src="9.png" alt="Birthday memory 3" />
+              </div>
+              <div class="sideboard-slide">
+                <img src="10.png" alt="Birthday memory 4" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="sideboard-arrow sideboard-prev"
+              id="sideboardPrev"
+              aria-label="Previous photo"
+            >
+              &#8249;
+            </button>
+            <button
+              type="button"
+              class="sideboard-arrow sideboard-next"
+              id="sideboardNext"
+              aria-label="Next photo"
+            >
+              &#8250;
+            </button>
+          </div>
+
+          <div class="sideboard-dots" id="sideboardDots" aria-label="Photo slide selectors">
+            <button type="button" class="sideboard-dot is-active" data-index="0" aria-label="Photo 1"></button>
+            <button type="button" class="sideboard-dot" data-index="1" aria-label="Photo 2"></button>
+            <button type="button" class="sideboard-dot" data-index="2" aria-label="Photo 3"></button>
+            <button type="button" class="sideboard-dot" data-index="3" aria-label="Photo 4"></button>
+          </div>
+
+          <p class="sideboard-note">Sorry for using your pics without your permission.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Flying Owl Overlay (flies from left-top to right-bottom when video1.mp4 ends) -->
+  <button
+    type="button"
+    class="owl-flyer"
+    id="owlFlyer"
+    aria-label="Click the owl to open your birthday letter"
+    hidden
+  >
+    <img src="owl.png" alt="Owl carrying a birthday letter" class="owl-flyer-img" />
+    <span class="owl-click-badge">Tap Owl!</span>
+  </button>
+
+  <!-- Birthday Letter Overlay (Lette.png) -->
+  <div
+    class="letter-modal"
+    id="letterModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Your Birthday Letter"
+    hidden
+  >
+    <div class="letter-modal-backdrop" id="letterBackdrop"></div>
+    <div class="letter-modal-card">
+      <button
+        type="button"
+        class="letter-close-btn"
+        id="closeLetterBtn"
+        aria-label="Close letter"
+      >
+        &times;
+      </button>
+      <img
+        src="Lette.png"
+        alt="Handwritten Birthday Letter"
+        class="letter-modal-img"
+      />
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Timeline &amp; Timestamps — Lalitha Birthday</title>
+  <style>
+    :root {
+      --bg: #040806;
+      --card: #08150e;
+      --border: rgba(34, 245, 138, 0.28);
+      --emerald: #22f58a;
+      --gold: #f7df94;
+      --text: #ecfdf5;
+      --muted: #94a3b8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #0a2315 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: #a7f3d0;
+      font-size: 0.94rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--emerald);
+      border: 1px solid var(--border);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .remote-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--emerald);
+    }
+
+    .remote-box p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .remote-box code {
+      background: rgba(34, 245, 138, 0.14);
+      color: var(--emerald);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .remote-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #030705;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background: rgba(16, 185, 129, 0.3);
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #02140b;
+      border-color: var(--emerald);
+    }
+
+    button.danger {
+      border-color: rgba(248, 113, 113, 0.45);
+      background: rgba(220, 38, 38, 0.14);
+      color: #fecaca;
+    }
+
+    .sync-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #6ee7b7;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn.is-active {
+      background: var(--emerald);
+      color: #03150c;
+      border-color: var(--emerald);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Timeline List */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid rgba(34, 245, 138, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+      border: 2px solid #040806;
+    }
+
+    .timeline-item[data-event="entered_cake_page"]::before {
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .timeline-item[data-event="letter_opened"]::before {
+      background: #fb7185;
+      box-shadow: 0 0 12px #fb7185;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #fff;
+    }
+
+    .item-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .pill {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .pill.remote {
+      border-color: rgba(34, 245, 138, 0.45);
+      color: var(--emerald);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Website Visit Timeline</h1>
+        <p class="subtitle">Exact timestamps for page opens, entering the cake page, video playback, and letter opens.</p>
+      </div>
+      <a href="index.html" class="back-link">Open Birthday Site</a>
+    </header>
+
+    <section class="panel remote-box">
+      <h2>Remote Tracking (for GitHub Pages / Netlify / Vercel)</h2>
+      <p>
+        To see when <strong>someone else</strong> opens the link on their phone, set a secret topic name
+        in <code>TRACKING_CONFIG.ntfyTopic</code> inside <code>script.js</code> (for example,
+        <code>lalitha-bday-9482</code>), then enter that same topic below to pull live remote timestamps.
+      </p>
+      <div class="remote-controls">
+        <input
+          type="text"
+          id="ntfyTopicInput"
+          placeholder="Enter your secret ntfy.sh topic (e.g. lalitha-bday-9482)"
+        />
+        <button type="button" class="primary" id="syncRemoteBtn">Sync Remote Visits</button>
+      </div>
+      <div class="sync-status" id="syncStatus">Showing local browser timeline.</div>
+    </section>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Page Opens</div>
+        <div class="stat-value" id="statOpens">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Clicked 1st.png</div>
+        <div class="stat-value" id="statEntered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Video Plays</div>
+        <div class="stat-value" id="statVideoPlay">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Video Ends</div>
+        <div class="stat-value" id="statVideoEnd">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Letter Opens</div>
+        <div class="stat-value" id="statLetters">0</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" id="filterBar">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Events</button>
+        <button type="button" class="filter-btn" data-filter="page_opened">Opened Website</button>
+        <button type="button" class="filter-btn" data-filter="entered_cake_page">Clicked 1st.png</button>
+        <button type="button" class="filter-btn" data-filter="video">Video</button>
+        <button type="button" class="filter-btn" data-filter="letter_opened">Letter Opened</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="refreshBtn">Refresh</button>
+        <button type="button" id="exportBtn">Export JSON</button>
+        <button type="button" class="danger" id="clearLocalBtn">Clear Local Log</button>
+      </div>
+    </div>
+
+    <div class="timeline" id="timelineList"></div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "bday_visit_timeline_v1";
+      const TOPIC_KEY = "bday_ntfy_topic_saved";
+
+      const ntfyTopicInput = document.getElementById("ntfyTopicInput");
+      const syncRemoteBtn = document.getElementById("syncRemoteBtn");
+      const syncStatus = document.getElementById("syncStatus");
+      const timelineList = document.getElementById("timelineList");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+      const refreshBtn = document.getElementById("refreshBtn");
+      const exportBtn = document.getElementById("exportBtn");
+      const clearLocalBtn = document.getElementById("clearLocalBtn");
+
+      const statOpens = document.getElementById("statOpens");
+      const statEntered = document.getElementById("statEntered");
+      const statVideoPlay = document.getElementById("statVideoPlay");
+      const statVideoEnd = document.getElementById("statVideoEnd");
+      const statLetters = document.getElementById("statLetters");
+
+      let activeFilter = "all";
+      let remoteEvents = [];
+
+      try {
+        const savedTopic = localStorage.getItem(TOPIC_KEY) || "";
+        if (savedTopic) ntfyTopicInput.value = savedTopic;
+      } catch {}
+
+      function loadLocalEvents() {
+        try {
+          const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return items.map((item) => ({ ...item, source: "This Browser" }));
+        } catch {
+          return [];
+        }
+      }
+
+      function mergeEvents() {
+        const all = [...loadLocalEvents(), ...remoteEvents];
+        const seen = new Set();
+        const deduped = [];
+
+        all.forEach((ev) => {
+          const key = `${ev.sessionId || ""}|${ev.event || ""}|${ev.isoTime || ""}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            deduped.push(ev);
+          }
+        });
+
+        deduped.sort((a, b) => new Date(b.isoTime || 0) - new Date(a.isoTime || 0));
+        return deduped;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        const all = mergeEvents();
+
+        statOpens.textContent = all.filter((e) => e.event === "page_opened").length;
+        statEntered.textContent = all.filter((e) => e.event === "entered_cake_page").length;
+        statVideoPlay.textContent = all.filter((e) => e.event === "video_started").length;
+        statVideoEnd.textContent = all.filter((e) => e.event === "video_ended").length;
+        statLetters.textContent = all.filter((e) => e.event === "letter_opened").length;
+
+        const filtered = all.filter((ev) => {
+          if (activeFilter === "all") return true;
+          if (activeFilter === "video") {
+            return ev.event === "video_started" || ev.event === "video_ended";
+          }
+          return ev.event === activeFilter;
+        });
+
+        if (filtered.length === 0) {
+          timelineList.innerHTML =
+            '<div class="panel empty-state">No visits recorded yet for this filter. Open <strong>index.html</strong> to test!</div>';
+          return;
+        }
+
+        timelineList.innerHTML = filtered
+          .map((ev) => {
+            const displayTime = ev.isoTime
+              ? new Date(ev.isoTime).toLocaleString()
+              : ev.localTime || "Unknown time";
+            const sourceClass = ev.source === "Remote (ntfy)" ? "pill remote" : "pill";
+            return `
+              <article class="timeline-item" data-event="${escapeHtml(ev.event)}">
+                <div class="item-top">
+                  <span class="item-title">${escapeHtml(ev.label || ev.event)}</span>
+                  <span class="item-time">${escapeHtml(displayTime)}</span>
+                </div>
+                ${ev.details ? `<div style="color:#d1fae5;font-size:0.9rem;">${escapeHtml(ev.details)}</div>` : ""}
+                <div class="item-meta">
+                  <span class="${sourceClass}">${escapeHtml(ev.source || "Local")}</span>
+                  <span class="pill">Session: ${escapeHtml(ev.sessionId || "n/a")}</span>
+                  <span class="pill">${escapeHtml(ev.device || "Unknown device")}</span>
+                  ${ev.isoTime ? `<span class="pill">UTC: ${escapeHtml(ev.isoTime)}</span>` : ""}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      async function syncRemote() {
+        const topic = (ntfyTopicInput.value || "").trim();
+        if (!topic) {
+          syncStatus.textContent = "Enter a topic name first (matching TRACKING_CONFIG.ntfyTopic in script.js).";
+          return;
+        }
+        try {
+          localStorage.setItem(TOPIC_KEY, topic);
+        } catch {}
+
+        syncStatus.textContent = `Syncing remote events from ntfy.sh/${topic}...`;
+        try {
+          const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/json?poll=1&since=all`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          const lines = text.split("\n").filter((line) => line.trim().length > 0);
+          const parsed = [];
+
+          lines.forEach((line) => {
+            try {
+              const row = JSON.parse(line);
+              if (row.event === "message" && row.message) {
+                const payload = JSON.parse(row.message);
+                parsed.push({ ...payload, source: "Remote (ntfy)" });
+              }
+            } catch {}
+          });
+
+          remoteEvents = parsed;
+          syncStatus.textContent = `Synced ${remoteEvents.length} remote event(s) from ntfy.sh/${topic}.`;
+          render();
+        } catch (err) {
+          syncStatus.textContent = `Could not sync remote events (${err.message}).`;
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.filter || "all";
+          filterButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          render();
+        });
+      });
+
+      if (syncRemoteBtn) syncRemoteBtn.addEventListener("click", syncRemote);
+      if (refreshBtn) refreshBtn.addEventListener("click", render);
+
+      if (exportBtn) {
+        exportBtn.addEventListener("click", () => {
+          const data = JSON.stringify(mergeEvents(), null, 2);
+          const blob = new Blob([data], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "birthday-visit-timeline.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      if (clearLocalBtn) {
+        clearLocalBtn.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {}
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

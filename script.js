@@ -7,7 +7,7 @@
   //   Then view live remote opens inside timeline.html (or https://ntfy.sh/<topic>).
   // Option B (Formspree / Google Apps Script / Discord webhook): Set webhookUrl below.
   const TRACKING_CONFIG = {
-    ntfyTopic: "",
+    ntfyTopic: "123",
     webhookUrl: "",
     localStorageKey: "bday_visit_timeline_v1",
   };
